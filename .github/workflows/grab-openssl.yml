@@ -1,0 +1,23 @@
+name: grab-openssl
+on:
+  workflow_dispatch:
+jobs:
+  grab:
+    runs-on: windows-latest
+    steps:
+      - name: Copy OpenSSL DLLs
+        shell: bash
+        run: |
+          mkdir -p out
+          echo "--- OpenSSL bin ---"
+          ls -la "/c/Program Files/OpenSSL/bin/" || true
+          cp "/c/Program Files/OpenSSL/bin/libcrypto-3-x64.dll" out/ || true
+          cp "/c/Program Files/OpenSSL/bin/libssl-3-x64.dll" out/ || true
+          echo "--- out ---"
+          ls -la out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openssl-dll
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
